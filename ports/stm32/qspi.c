@@ -194,7 +194,7 @@ STATIC void qspi_write_cmd_data(void *self_in, uint8_t cmd, size_t len, uint32_t
             ;
 
         // This assumes len==2
-        *(uint16_t*)&QUADSPI->DR = data;
+        *(volatile uint16_t *)&QUADSPI->DR = data;
     }
 
     // Wait for write to finish
